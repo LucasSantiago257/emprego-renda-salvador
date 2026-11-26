@@ -1,0 +1,231 @@
+================================================================================
+DOCUMENTAÇÃO TÉCNICA: ARQUITETURA (DATA LAKE vs. DATA WAREHOUSE),
+MODELAGEM DIMENSIONAL (STAR SCHEMA) E PIPELINE ETL / ELT
+Projeto: Observatório de Emprego e Renda na Cidade de Salvador (BA)
+Código IBGE: 2927408 (CAGED: 292740)
+================================================================================
+
+
+1. VISÃO GERAL: DATA LAKE vs. DATA WAREHOUSE (ARQUITETURA LAKEHOUSE MEDALLION)
+--------------------------------------------------------------------------------
+Para consolidar dados públicos tabulares (IBGE, CAGED, RAIS, SIMM) e dados
+textuais/documentais (descrições livres de vagas, currículos, boletins PDF da
+SEI-BA e editais do programa Treinar para Empregar), o projeto adota uma
+arquitetura moderna de DATA LAKEHOUSE organizada em 3 camadas (Medallion):
+
+  [Fontes Estruturadas + Não Estruturadas]
+        |
+        v  (Ingestão)
+  [DATA LAKE — CAMADA BRONZE (Raw / Landing Zone Imutável)]
+        |
+        v  (Quality Gates + Higienização + Deflação IPCA + NLP)
+  [DATA LAKE — CAMADA SILVER (Curated / Enriched)]
+        |
+        v  (Privacy Gate LGPD + Modelagem Dimensional dbt)
+  [DATA WAREHOUSE — CAMADA GOLD (Star Schema / Data Marts)]
+        |
+        +---> Painéis Executivos (BI) & Data Storytelling
+        +---> Feature Store & Modelos Preditivos (Prophet, LightGBM, BERTimbau)
+
+Diferença prática entre Data Lake e Data Warehouse no fluxo do projeto:
+
+  CRITÉRIO       | DATA LAKE (Bronze e Silver)         | DATA WAREHOUSE (Gold)
+  ---------------+-------------------------------------+-----------------------------------
+  Esquema        | Schema-on-Read (flexível)           | Schema-on-Write (rígido/validado)
+  Tipos de Dados | Estruturados, semiestruturados e    | Exclusivamente estruturados,
+                 | não estruturados (JSON, CSV, PDF,   | limpos, padronizados e
+                 | HTML, Parquet, textos de vagas)     | anonimizados
+  Armazenamento  | Object Storage (S3/ADLS/MinIO) com  | Banco OLAP Colunar (BigQuery,
+                 | formato aberto (Delta / Iceberg)    | Snowflake, DuckDB/PostgreSQL)
+  Usuários       | Engenheiros e Cientistas de Dados   | Analistas de BI, Gestores SEMDEC
+  Uso Principal  | Histórico bruto auditável, NLP,     | SQL de alta performance, KPIs
+                 | reprocessamento e treino de ML      | oficiais (Single Source of Truth)
+  Governança/LGPD| Acesso RBAC restrito + quarentena   | Sem PII direto + k-anonimato
+                 | de dados pessoais (PII)             | aplicado (k >= 10 público)
+
+Por que ambos são indispensáveis?
+- Sem o DATA LAKE, perderíamos os textos não estruturados das vagas (SIMM e
+  SineBahia) e os boletins PDF da SEI-BA — impedindo a extração de competências
+  (skills) via NLP e o reprocessamento histórico quando o IBGE repondera séries.
+- Sem o DATA WAREHOUSE, cada diretoria calcularia taxas e salários de forma
+  diferente, com consultas lentas e risco de exposição de dados pessoais.
+
+
+2. ETL vs. ELT NO PROJETO (ABORDAGEM HÍBRIDA)
+--------------------------------------------------------------------------------
+O projeto combina os dois paradigmas conforme a natureza da fonte:
+
+- ELT (Extract -> Load -> Transform) para DADOS ESTRUTURADOS:
+  Extrai-se o dado bruto das APIs/FTPs oficiais (IBGE SIDRA, Novo CAGED, RAIS,
+  SIMM), carrega-se integralmente na Camada Bronze em Parquet/JSON (sem alterar
+  o original) e executam-se as transformações dentro do motor analítico (SQL/dbt
+  ou Python/Spark) para gerar as camadas Silver e Gold.
+  Vantagem: permite reprocessar toda a série histórica facilmente (ex.: quando o
+  IBGE publicou a Nota Técnica nº 02/2025 reponderando a PNAD pelo Censo 2022).
+
+- ETL (Extract -> Transform -> Load) para DADOS NÃO ESTRUTURADOS:
+  Textos livres de vagas, currículos e boletins PDF passam por extração de texto,
+  limpeza de HTML, reconhecimento de entidades (NER/NLP para identificar cargo,
+  escolaridade, experiência, salário e skills) e remoção de PII (Privacy Gate)
+  ANTES de serem carregados em formato tabular na Silver/Gold.
+
+
+3. CATÁLOGO DAS FONTES E TABELAS ORIGINAIS UTILIZADAS
+--------------------------------------------------------------------------------
+A) IBGE — PNAD Contínua Trimestral (API SIDRA v3 — scripts/fetch_ibge_sidra.py)
+   Período extraído: 2021Q1 a 2026Q3 | Recortes: Salvador (N6/2927408),
+   Bahia (N3/29) e Brasil (N1/1).
+
+   - Tabela 4099 (Desocupação e Subutilização):
+     * var 4099: Taxa de desocupação (%)
+     * var 4114: Taxa combinada de desocupação e subocupação por horas (%)
+     * var 4116: Taxa combinada de desocupação e força de trabalho potencial (%)
+     * var 4118: Taxa composta de subutilização da força de trabalho (%)
+   - Tabela 4094 (Força de Trabalho e Informalidade por Grupo de Idade — c58):
+     * Categorias etárias: 14–17, 18–24, 25–39, 40–59 e 60+ anos
+     * var 1641 (Pop. 14+), 4088 (Força de trabalho), 4090 (Ocupados mil),
+       4092 (Desocupados mil), 4099 (Taxa desocupação %), 12466 (Taxa
+       informalidade %), 4723 (Ocupados informais mil)
+   - Tabela 5437 (Rendimento Médio Real por Grupo de Idade — c58):
+     * var 5932 (Trabalho principal) e var 5933 (Todos os trabalhos, em R$ reais)
+   - Tabela 5436 (Rendimento Médio Real por Sexo — c2: Total, Homens, Mulheres)
+   - Tabela 4095 (Desocupação e Informalidade por Nível de Instrução — c1568)
+   - Tabela 5438 (Rendimento Médio Real por Nível de Instrução — c1568)
+   - Tabela 6397 (Subutilização por Grupo de Idade — Bahia e Brasil)
+   - Tabela 7060 (IPCA RM Salvador — referência para deflação monetária)
+
+B) MTE — Novo CAGED & RAIS / SEI-BA (data/caged_salvador.json)
+   - Novo CAGED (fluxo mensal CLT — arquivos CAGEDMOV, CAGEDFOR, CAGEDEXC):
+     * Chave municipal: 292740 (6 dígitos sem dígito verificador)
+     * Métricas: saldo anual 2021–Set/2026 (+169.141 vagas CLT), abertura por
+       grande setor CNAE 2025 (+30.441: Serviços +23.261, Construção +4.290,
+       Indústria +2.227, Comércio +604) e estoque CLT ativo (707.188 em mar/26).
+   - RAIS (estoque anual em 31/12 — inclui CLT + servidores estatutários):
+     * Salvador 2023: 828.539 vínculos formais ativos (Serviços 72,4%, Comércio
+       14,6%, Construção 7,5%, Indústria 5,4%, Agro 0,1%).
+
+C) Vagas Reais — SIMM Salvador e SineBahia (scripts/fetch_vagas_salvador.py)
+   - Fonte 1: API WordPress oficial da Prefeitura de Salvador (SIMM) — 8 boletins
+     recentes (474 registros brutos -> 124 perfis únicos após deduplicação).
+   - Fonte 2: Boletins diários do SineBahia Salvador (out–nov/2026) — 330
+     registros brutos após filtro geográfico -> 146 perfis únicos.
+   - Base consolidada final (data/vagas_salvador.json): 270 perfis únicos reais,
+     somando 1.636 postos abertos (194 com salário explícito, média R$ 2.009).
+
+
+4. MODELAGEM DIMENSIONAL DO DATA WAREHOUSE (CAMADA GOLD — STAR SCHEMA)
+--------------------------------------------------------------------------------
+Na Camada Gold, os dados são estruturados em Esquema Estrela (Star Schema) com
+dimensões conformadas (compartilhadas entre todas as tabelas fato):
+
+TABELAS DIMENSÃO (O "quem, quando, onde e o quê"):
+  1. dim_tempo:
+     sk_tempo, data, ano, trimestre, mes, ano_mes, flag_alta_estacao_salvador
+     (Verão/Carnaval/São João), numero_indice_ipca_salvador.
+  2. dim_territorio:
+     sk_territorio, cod_ibge (2927408), municipio, rm (RMS), prefeitura_bairro
+     (10 Prefeituras-Bairro de Salvador — evita CEP exato na Gold).
+  3. dim_faixa_etaria:
+     sk_faixa_etaria, faixa_padrao (14-17, 18-24, 25-39, 40-59, 60+),
+     flag_juventude_18_24.
+  4. dim_setor_cnae:
+     sk_cnae, secao_cnae, divisao, classe_cnae_2_0, grande_setor_ibge
+     (Serviços, Comércio, Construção Civil, Indústria, Agropecuária),
+     flag_cadeia_turismo.
+  5. dim_ocupacao_cbo:
+     sk_cbo, cod_cbo_2002, familia_cbo, titulo_ocupacao, nivel_qualificacao.
+  6. dim_perfil_demografico:
+     sk_perfil, sexo, raca_cor_ibge, grau_instrucao, indicador_pcd
+     (uso restrito a agregações com k-anonimato).
+  7. dim_competencia_skill (gerada via NLP a partir das vagas):
+     sk_skill, nome_skill, categoria (hard/soft/certificação NR/CNH/digital),
+     trilha_treinar_para_empregar.
+
+TABELAS FATO (As métricas mensuráveis):
+  1. fato_pnad_trimestral (grão: trimestre x território x faixa etária/perfil):
+     pop_forca_trabalho, pop_ocupada, pop_desocupada, pop_informal,
+     taxa_desocupacao, taxa_subutilizacao, taxa_informalidade,
+     rendimento_medio_real.
+  2. fato_emprego_caged (grão: competência mensal x CNAE x CBO x faixa etária):
+     qtd_admissoes, qtd_desligamentos, saldo_liquido, salario_medio_nominal,
+     salario_medio_real_ipca, horas_contratuais.
+  3. fato_intermediacao_simm (grão: mês x Prefeitura-Bairro x CBO x faixa):
+     vagas_captadas, encaminhamentos, colocacoes_efetivas, taxa_conversao,
+     tempo_medio_preenchimento_dias.
+  4. fato_vagas_skills_nlp (grão: perfil_vaga x skill x mês x setor):
+     qtd_postos, salario_ofertado_real, flag_exige_experiencia,
+     escolaridade_minima, score_confianca_extracao.
+
+
+5. COMO OS DADOS FORAM TRATADOS (FLUXO DE 5 ESTÁGIOS + CASOS REAIS)
+--------------------------------------------------------------------------------
+ESTÁGIO 1 — EXTRAÇÃO (Bronze):
+- Coleta automatizada via requisições HTTP/JSON (API IBGE SIDRA e API WordPress
+  do SIMM) e coleta de boletins textuais do SineBahia.
+- Armazenamento bruto com metadados de proveniência (URL, data do boletim,
+  timestamp da coleta) sem sobrescrever o dado original.
+
+ESTÁGIO 2 — QUALITY GATES E QUARENTENA:
+- Validação de contrato (tipos numéricos, códigos territoriais IBGE 2927408 /
+  CAGED 292740, intervalo salarial válido entre R$ 500 e R$ 20.000).
+- Caso real 1 (Escopo geográfico SineBahia): os boletins do SineBahia misturam
+  Salvador com Lauro de Freitas, Camaçari, Feira de Santana, Simões Filho e até
+  vagas interestaduais (Congonhas-MG). O Quality Gate segmenta o texto por
+  cabeçalho de cidade e descarta qualquer registro fora de Salvador.
+- Caso real 2 (Conflito Bahia x Salvador no CAGED): matérias de imprensa citam
+  admissões/desligamentos estaduais da Bahia (1.045.491 - 951.111 = +94.380 em
+  2025) no mesmo texto do saldo de Salvador (+30.441). A validação aritmética
+  bloqueou essa mistura, mantendo cada métrica em sua geografia exata.
+
+ESTÁGIO 3 — HIGIENIZAÇÃO, PADRONIZAÇÃO, DEFLAÇÃO E NLP (Bronze -> Silver):
+- Deduplicação: no CAGED, incorporam-se retificações (fora do prazo e exclusões
+  MTE); nas vagas SIMM/SineBahia, deduplicamos por chave normalizada
+  (fonte + cargo sem acentos/parênteses + aceitaSemExp), preservando a maior
+  quantidade de postos e priorizando o registro com salário explícito e mais
+  recente (reduzindo 804 linhas brutas para 270 perfis únicos limpos).
+- Tratamento de nulos sem distorção:
+  * Caso real 3 (Lacuna pandêmica do IBGE): entre 2T/2020 e 1T/2022, o IBGE
+    suspendeu a publicação municipal (N6) da PNAD Contínua devido à coleta
+    telefônica. Regra adotada: NÃO imputar valores artificiais — manter null
+    e exibir o benchmark estadual (Bahia N3) quando necessário.
+  * Salários "A combinar": convertidos para null no campo numérico `salario`
+    (mantendo o texto "A combinar" para exibição), evitando que zeros puxem a
+    média salarial para baixo.
+- Limpeza textual e classificação NLP (prioridade no título do cargo):
+  * Correção de ruídos e erros de digitação dos boletins (ex.: "]barman" ->
+    "Barman", "sushisman" -> "Sushiman", compactação de tags longas do SIMM).
+  * Classificação de setor/especialidade priorizando o TÍTULO do cargo antes da
+    descrição dos requisitos — evitando erros clássicos de NLP (ex.: um
+    "Sushiman" cuja descrição cita "organização de estoque" não é classificado
+    como Logística, e sim como Serviços / Alimentação & Turismo).
+  * Extração automática de skills (COREN, CRP, CNH B/D/E, NR-10/11/35, Excel,
+    AutoCAD, TOTVS, Pacote Office).
+- Deflação monetária (Renda Real):
+  * Na PNAD Contínua, o IBGE já fornece rendimentos reais deflacionados pelo
+    IPCA. Para salários nominais históricos do CAGED/RAIS, aplica-se a fórmula:
+      Salario_Real(t) = Salario_Nominal(t) * (IPCA_base / IPCA(t))
+    usando o IPCA da Região Metropolitana de Salvador (Tabela SIDRA 7060).
+- Reponderação Censo 2022 (NT IBGE nº 02/2025): toda a série PNAD foi extraída
+  já reponderada pelo IBGE com os totais populacionais do Censo 2022.
+
+ESTÁGIO 4 — PRIVACY GATE (CONFORMIDADE LGPD — Silver -> Gold):
+- PII Scrubbing (Regex + NER) em textos livres (currículos, observações SIMM):
+  remove CPF, nome completo, telefone, e-mail e endereço residencial.
+- Pseudonimização com salted hash (HMAC-SHA256 com chave em KMS) apenas em
+  ambiente restrito quando houver base legal para acompanhamento longitudinal
+  de egressos do Treinar para Empregar.
+- Generalização de quasi-identificadores: idade exata -> faixa etária; CEP ->
+  Prefeitura-Bairro.
+- k-Anonimato (k >= 5 interno; k >= 10 em painéis públicos) e supressão
+  automática de células pequenas para impedir reidentificação por cruzamento
+  (Linkage Attack), em conformidade com o Art. 12º da LGPD.
+
+ESTÁGIO 5 — CARGA NO DATA WAREHOUSE E CONSUMO (Gold):
+- Transformações versionadas via dbt Core com testes automatizados (unique,
+  not_null, relationships) e SCD Tipo 2 para mudanças de CNAE/CBO ao longo do
+  tempo.
+- Publicação de Data Marts orientados a negócio (Emprego Formal, Informalidade
+  e Renda, Vagas e Skill-Gap) que alimentam diretamente os gráficos vetoriais
+  SVG, o painel interativo SEMDEC/SIMM e os modelos preditivos (Prophet/SARIMAX,
+  LightGBM+SHAP e BERTimbau).
+================================================================================

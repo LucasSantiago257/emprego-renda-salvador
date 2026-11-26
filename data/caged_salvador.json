@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "municipality": "Salvador",
+    "state": "Bahia (BA)",
+    "ibge_code_7digit": "2927408",
+    "ibge_code_6digit_caged": "292740",
+    "collected_at": "2026-11-23",
+    "fonte": "Ministério do Trabalho e Emprego (Novo CAGED / RAIS) · SEI-BA · Prefeitura de Salvador (SEMDEC / SIMM) · IBGE CEMPRE",
+    "nota_metodologica": "Novo CAGED contabiliza fluxos mensais CLT (exclui estatutários); RAIS cobre CLT + estatutários (828.539 vínculos em 2023). Séries ajustadas incorporam declarações fora do prazo. Benchmarks estaduais (Bahia) e nacionais (Brasil) são explicitamente rotulados."
+  },
+  "saldo_anual_salvador": [
+    { "ano": "2021", "saldo": 30868, "bahia": 133779, "part_ba_pct": 23.1, "nota": "2ª capital do N/NE" },
+    { "ano": "2022", "saldo": 33666, "bahia": 120446, "part_ba_pct": 28.0, "nota": "1º lugar na Bahia" },
+    { "ano": "2023", "saldo": 18098, "bahia": 71922, "part_ba_pct": 25.2, "nota": "1º lugar na Bahia" },
+    { "ano": "2024", "saldo": 30760, "bahia": 85474, "part_ba_pct": 36.0, "nota": "1º lugar no Nordeste (ajust.)" },
+    { "ano": "2025", "saldo": 30441, "bahia": 94380, "part_ba_pct": 32.3, "nota": "1º NE · 4ª capital do Brasil" },
+    { "ano": "2026*", "saldo": 25308, "bahia": 83055, "part_ba_pct": 30.5, "nota": "Jan–Set/2026 · 5º município do Brasil" }
+  ],
+  "acumulado_2021_2025": 143833,
+  "acumulado_2021_set2026": 169141,
+  "saldo_por_setor_2025": [
+    { "setor": "Serviços", "saldo": 23261, "participacao_pct": 76.4 },
+    { "setor": "Construção Civil", "saldo": 4290, "participacao_pct": 14.1 },
+    { "setor": "Indústria Geral", "saldo": 2227, "participacao_pct": 7.3 },
+    { "setor": "Comércio", "saldo": 604, "participacao_pct": 2.0 },
+    { "setor": "Agropecuária / Res.", "saldo": 59, "participacao_pct": 0.2 }
+  ],
+  "rais_2023_estoque_salvador": {
+    "total_vinculos": 828539,
+    "estoque_clt_mar2026": 707188,
+    "servicos_pct": 72.4,
+    "comercio_pct": 14.6,
+    "construcao_pct": 7.5,
+    "industria_pct": 5.4,
+    "agropecuaria_pct": 0.1
+  },
+  "simm_salvador_colocacoes": [
+    { "ano": "2022", "total": 2291, "negras_pct": 95.6 },
+    { "ano": "2023", "total": 2638, "negras_pct": 91.8 },
+    { "ano": "2024", "total": 5552, "negras_pct": 92.1 },
+    { "ano": "2025", "total": 5018, "negras_pct": 93.2 },
+    { "ano": "2026*", "total": 3380, "negras_pct": 92.0 }
+  ],
+  "simm_acumulado_2022_out2026": {
+    "total": 18879,
+    "pessoas_negras": 17369,
+    "pessoas_negras_pct": 92.0,
+    "jovens_2026_pct": 43.0
+  },
+  "benchmarks_salariais_e_idade": {
+    "bahia_admissao_caged_2025_brl": 1980.11,
+    "bahia_admissao_caged_ago2026_brl": 2112.42,
+    "salvador_cempre_2023_sm": 3.1,
+    "brasil_caged_2025_18_24_saldo": 1019823,
+    "brasil_caged_2025_total_saldo": 1279498
+  }
+}

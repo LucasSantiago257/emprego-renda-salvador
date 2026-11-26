@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.slidev/
+_pptx_slides/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

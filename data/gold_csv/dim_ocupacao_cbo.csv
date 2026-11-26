@@ -1,0 +1,233 @@
+﻿sk_ocupacao,titulo_ocupacao,especialidade,setor_predominante,escolaridade_predominante
+1,Coordenador de RH,"Admin, RH & Finanças",Serviços,Superior
+2,Analista de Recursos Humanos,"Admin, RH & Finanças",Serviços,Superior
+3,Encarregado de Refrigeração,Manutenção & Técnica,Indústria,Médio
+4,Técnico em Segurança do Trabalho,"Admin, RH & Finanças",Serviços,Técnico
+5,Assistente de Serviço de Contabilidade,"Admin, RH & Finanças",Serviços,Superior
+6,Técnico de Enfermagem (UTI),Assistência & Enfermagem,Saúde,Técnico
+7,Consultor de Vendas,Vendas & Varejo,Comércio,Médio
+8,Motorista Bitrem de Nove Eixos,Transporte & Estoque,Logística,Médio
+9,Motorista Carreteiro,Transporte & Estoque,Logística,Médio
+10,Motorista Bitrem 9 Eixos,Transporte & Estoque,Logística,Médio
+11,Assistente de Departamento Pessoal,"Admin, RH & Finanças",Serviços,Superior
+12,Analista Contábil,"Admin, RH & Finanças",Serviços,Superior
+13,Analista Tributário,"Admin, RH & Finanças",Serviços,Superior
+14,Mecânico de Manutenção – PCD,Manutenção & Técnica,Indústria,Técnico
+15,Arquivista,"Admin, RH & Finanças",Serviços,Superior
+16,Operador de Grua (Móvel),Atendimento & Apoio,Serviços,Médio
+17,Encarregado de Faturamento (Temporária 90 Dias),"Admin, RH & Finanças",Serviços,Superior
+18,Faturista – PCD,Assistência & Enfermagem,Saúde,Superior
+19,Eletrotécnico,Manutenção & Técnica,Indústria,Técnico
+20,Recepcionista Atendente,"Admin, RH & Finanças",Serviços,Médio
+21,Recepcionista Atendente (PCD · SIMM Mulher),"Admin, RH & Finanças",Serviços,Médio
+22,Técnico de Edificações,Atendimento & Apoio,Serviços,Superior
+23,Caldeireiro,Manutenção & Técnica,Indústria,Fundamental
+24,Auxiliar Prático em Metalurgia,Atendimento & Apoio,Serviços,Fundamental
+25,Auxiliar de Pessoal,"Admin, RH & Finanças",Serviços,Superior
+26,Pedreiro – PCD,Obras & Infraestrutura,Construção Civil,Médio
+27,Montador de Estruturas Metálicas,Manutenção & Técnica,Indústria,Médio
+28,Pedreiro,Obras & Infraestrutura,Construção Civil,Médio
+29,Carpinteiro,Obras & Infraestrutura,Construção Civil,Fundamental
+30,Eletricista,Manutenção & Técnica,Indústria,Médio
+31,Encanador,Obras & Infraestrutura,Construção Civil,Médio
+32,Sinaleiro de Campo Nas Operações de Máquinas e Equipamentos de Elevações,Obras & Infraestrutura,Construção Civil,Médio
+33,Gerente de Restaurante,Alimentação & Turismo,Serviços,Médio
+34,Motorista de Caminhão,Transporte & Estoque,Logística,Fundamental
+35,Mecânico,Manutenção & Técnica,Indústria,Fundamental
+36,Líder Operacional (Logística),Transporte & Estoque,Logística,Médio
+37,Artífice de Manuntenção,Atendimento & Apoio,Serviços,Fundamental
+38,Chefe de Serviço de Limpeza,Portaria & Facilities,Serviços,Médio
+39,Professor de Ensino Fundamental – Séries Iniciais,Atendimento & Apoio,Serviços,Superior
+40,Pintor,Obras & Infraestrutura,Construção Civil,Médio
+41,Soldador (Temporária 90d),Manutenção & Técnica,Indústria,Fundamental
+42,Auxiliar de Cozinha – PCD,Alimentação & Turismo,Serviços,Médio
+43,Conferente de Logística,Transporte & Estoque,Logística,Médio
+44,Assistente Administrativo,"Admin, RH & Finanças",Serviços,Médio
+45,Motorista de Furgão,Transporte & Estoque,Logística,Médio
+46,Padeiro,Alimentação & Turismo,Serviços,Fundamental
+47,Operador de Caixa (PCD · SIMM Mulher),Vendas & Varejo,Comércio,Médio
+48,Assistente Comercial,"Admin, RH & Finanças",Serviços,Superior
+49,Fiscal de Frente de Caixa,Vendas & Varejo,Comércio,Médio
+50,Operador de Caixa,Vendas & Varejo,Comércio,Médio
+51,Açougueiro,Alimentos & Varejo,Comércio,Médio
+52,Pizzaiolo,Alimentação & Turismo,Serviços,Médio
+53,Técnico de Manutenção Predial,Manutenção & Técnica,Indústria,Técnico
+54,Recepcionista de Consultório Médico ou Dentário,"Admin, RH & Finanças",Serviços,Médio
+55,Operador de Empilhadeira,Transporte & Estoque,Logística,Médio
+56,Fiscal de Prevenção de Perdas,"Admin, RH & Finanças",Serviços,Médio
+57,Líder de Prevenção de Perdas,"Admin, RH & Finanças",Serviços,Médio
+58,Auxiliar Operacional de Logística – PCD,Transporte & Estoque,Logística,Médio
+59,Operador de Processo de Produção – PCD,Manutenção & Técnica,Indústria,Médio
+60,Auxiliar de Escrituração Fiscal,"Admin, RH & Finanças",Serviços,Superior
+61,Barman,Alimentação & Turismo,Serviços,Médio
+62,Consultor de Vendas (SIMM Mulher),Vendas & Varejo,Comércio,Médio
+63,Oficial de Manutenção Predial,Manutenção & Técnica,Indústria,Médio
+64,Assistente Administrativo – PCD,"Admin, RH & Finanças",Serviços,Médio
+65,Auxiliar de Sushiman (Temporária),Alimentação & Turismo,Serviços,Fundamental
+66,Cozinheiro de Restaurante,Alimentação & Turismo,Serviços,Médio
+67,Psicólogo Organizacional – PCD,Atendimento & Apoio,Serviços,Superior
+68,Serralheiro de Alumínio,Manutenção & Técnica,Indústria,Fundamental
+69,Auxiliar de Oftalmologia,Atendimento & Apoio,Serviços,Médio
+70,Auxiliar de Manutenção Predial – PCD,Manutenção & Técnica,Indústria,Médio
+71,Auxiliar Administrativo,"Admin, RH & Finanças",Serviços,Médio
+72,Conferente de Mercadoria,Transporte & Estoque,Logística,Médio
+73,Auxiliar de Contabilidade,"Admin, RH & Finanças",Serviços,Superior
+74,Confeiteiro,Alimentação & Turismo,Serviços,Médio
+75,Auxiliar de Limpeza – PCD,Portaria & Facilities,Serviços,Fundamental
+76,Auxiliar de Depósito,Transporte & Estoque,Logística,Médio
+77,Estoquista,Transporte & Estoque,Logística,Médio
+78,Zelador,Portaria & Facilities,Serviços,Fundamental
+79,Auxiliar de Manutenção Elétrica e Hidráulica,Obras & Infraestrutura,Construção Civil,Técnico
+80,Fiscal de Caixa,Vendas & Varejo,Comércio,Médio
+81,Ajudante de Carga e Descarga – PCD,Transporte & Estoque,Logística,Fundamental
+82,Borracheiro,Manutenção & Técnica,Indústria,Fundamental
+83,Cozinheiro em Geral (SIMM Mulher),Alimentação & Turismo,Serviços,Médio
+84,Ajudante de Motorista – PCD,Transporte & Estoque,Logística,Médio
+85,Motorista de Ambulância (Temporária de 60 Dias),Assistência & Enfermagem,Saúde,Médio
+86,Atendente de Farmácia – Balconista,Farmácia & Saúde,Comércio,Superior
+87,Auxiliar de Estoque,Transporte & Estoque,Logística,Médio
+88,Carregador,Vendas & Varejo,Comércio,Fundamental
+89,Ajudante de Motorista,Transporte & Estoque,Logística,Fundamental
+90,Ajudante de Depósito,Transporte & Estoque,Logística,Fundamental
+91,Cozinheiro,Alimentação & Turismo,Serviços,Médio
+92,Operador de Cartão,Atendimento & Apoio,Serviços,Médio
+93,Ajudante de Carga e Descarga,Transporte & Estoque,Logística,Médio
+94,Auxiliar de Cozinha,Alimentação & Turismo,Serviços,Fundamental
+95,Atendente de Lojas – PCD,Vendas & Varejo,Comércio,Fundamental
+96,Fiel de Depósito,Transporte & Estoque,Logística,Fundamental
+97,Atendente de Loja,Vendas & Varejo,Comércio,Médio
+98,Agente de Apoio e Serviços,Atendimento & Apoio,Serviços,Médio
+99,Auxiliar Mecânico de Refrigeração,Manutenção & Técnica,Indústria,Médio
+100,Atendente Balconista,Vendas & Varejo,Comércio,Médio
+101,Auxiliar Administrativo – PCD,"Admin, RH & Finanças",Serviços,Médio
+102,Manobrista,Atendimento & Apoio,Serviços,Fundamental
+103,Cozinheiro Geral,Alimentação & Turismo,Serviços,Médio
+104,Jardineiro,Portaria & Facilities,Serviços,Médio
+105,Ajudante de Cozinha – PCD,Alimentação & Turismo,Serviços,Fundamental
+106,Auxiliar de Manutenção Predial,Manutenção & Técnica,Indústria,Médio
+107,Recepcionista de Clínica,"Admin, RH & Finanças",Serviços,Médio
+108,Auxiliar de Logística – (Temporária 45 Dias),Transporte & Estoque,Logística,Médio
+109,Auxiliar de Mecânico de Autos,Manutenção & Técnica,Indústria,Fundamental
+110,Agente de Portaria,Portaria & Facilities,Serviços,Médio
+111,Auxiliar de Expedição (Separador de Produtos),Transporte & Estoque,Logística,Fundamental
+112,Caseiro,Atendimento & Apoio,Serviços,Fundamental
+113,Auxiliar de Pedreiro,Obras & Infraestrutura,Construção Civil,Médio
+114,Auxiliar de Pessoal– PCD,Assistência & Enfermagem,Saúde,Superior
+115,Copeiro de Hospital,Alimentação & Turismo,Serviços,Médio
+116,Merendiro – PCD,Assistência & Enfermagem,Saúde,Fundamental
+117,Monitor de Creches Caninas,Atendimento & Apoio,Serviços,Fundamental
+118,Auxuliar de Logistica – PCD,Transporte & Estoque,Logística,Médio
+119,Auxiliar de Limpeza,Portaria & Facilities,Serviços,Médio
+120,Atendente de Restaurante,Alimentação & Turismo,Serviços,Médio
+121,Camareira de Hotel,Alimentação & Turismo,Serviços,Médio
+122,Garagista – PCD,Assistência & Enfermagem,Saúde,Médio
+123,Ajudante de Obras,Obras & Infraestrutura,Construção Civil,Fundamental
+124,Ajudante de Obras – PCD,Obras & Infraestrutura,Construção Civil,Fundamental
+125,Ajudante de Pedreiro,Obras & Infraestrutura,Construção Civil,Fundamental
+126,Auxiliar de Linha de Produção,Manutenção & Técnica,Indústria,Médio
+127,Auxiliar de Linha de Produção – PCD,Manutenção & Técnica,Indústria,Médio
+128,Promotor de Vendas – PCD,Vendas & Varejo,Comércio,Fundamental
+129,Cumim,Alimentação & Turismo,Serviços,Médio
+130,Vendedor Interno,Vendas & Varejo,Comércio,Médio
+131,Ajudante de Carga e Descarga de Mercadoria,Transporte & Estoque,Logística,Médio
+132,Recepcionista Pós Venda,"Admin, RH & Finanças",Serviços,Médio
+133,Garçom,Alimentação & Turismo,Serviços,Médio
+134,Maître de Restaurante,Alimentação & Turismo,Serviços,Médio
+135,Operador de Telemarketing Ativo e Receptivo,Contact Center,Serviços,Médio
+136,Operador de Telemarketing Ativo,Contact Center,Serviços,Médio
+137,Auxiliar de Higienização,Atendimento & Apoio,Serviços,Médio
+138,Auxiliar de Limpeza Pesada,Portaria & Facilities,Serviços,Médio
+139,Auxiliar Técnico de Redes,Atendimento & Apoio,Serviços,Técnico
+140,Auxiliar de Manutenção de Condomínio,Manutenção & Técnica,Indústria,Médio
+141,Auxiliar de Produção (Padaria),Manutenção & Técnica,Indústria,Médio
+142,Balconista de Padaria,Vendas & Varejo,Comércio,Médio
+143,Atendente,Atendimento & Apoio,Serviços,Fundamental
+144,Aplicador de Adesivos,Atendimento & Apoio,Serviços,Fundamental
+145,Assistente de Prevenção de Perdas – PCD,"Admin, RH & Finanças",Serviços,Médio
+146,Auxiliar de Padaria,Alimentação & Turismo,Serviços,Médio
+147,Fiel de Deposito – PCD,Transporte & Estoque,Logística,Médio
+148,Lavador de Carros,Portaria & Facilities,Serviços,Médio
+149,Auxiliar Financeiro,"Admin, RH & Finanças",Serviços,Superior
+150,Auxiliar de Classe – PCD,Atendimento & Apoio,Serviços,Médio
+151,Auxiliar de Estacionamento,Atendimento & Apoio,Serviços,Médio
+152,Camareira,Alimentação & Turismo,Serviços,Fundamental
+153,Cozinheira,Alimentação & Turismo,Serviços,Fundamental
+154,Empacotador,Atendimento & Apoio,Serviços,Médio
+155,Empregada Doméstica,Atendimento & Apoio,Serviços,Fundamental
+156,Lavador de Carro,Portaria & Facilities,Serviços,Médio
+157,Recepcionista de Hotel,"Admin, RH & Finanças",Serviços,Médio
+158,Trabalhadora Doméstica,Atendimento & Apoio,Serviços,Fundamental
+159,Vendedor de Veículos,Vendas & Varejo,Comércio,Médio
+160,Auxiliar de Recepção,"Admin, RH & Finanças",Serviços,Médio
+161,Vendedor Interno (Estágio),Vendas & Varejo,Comércio,Superior
+162,Assistente Administrativo (Aprendiz),"Admin, RH & Finanças",Serviços,Médio
+163,Assistente de Vendas (Estágio),Vendas & Varejo,Comércio,Superior
+164,Auxiliar Administrativo (Estágio),"Admin, RH & Finanças",Serviços,Superior
+165,Técnico em Análise Clínica – Estágio,"Admin, RH & Finanças",Serviços,Técnico
+166,Auxiliar de Contabilidade – Estágio,"Admin, RH & Finanças",Serviços,Superior
+167,Operador de Telemarketing Receptivo,Contact Center,Serviços,Médio
+168,Ajudante de Farmácia,Farmácia & Saúde,Comércio,Médio
+169,Atendente de Farmácia,Farmácia & Saúde,Comércio,Médio
+170,Soldador,Manutenção & Técnica,Indústria,Médio
+171,Armador de Ferros,Obras & Infraestrutura,Construção Civil,Médio
+172,Caldeireiro (Chapas de Ferro e Aço),Manutenção & Técnica,Indústria,Médio
+173,Fiscal de Loja,Vendas & Varejo,Comércio,Médio
+174,Repositor de Mercadorias,Vendas & Varejo,Comércio,Médio
+175,Inspetor de Qualidade – PCD,Assistência & Enfermagem,Saúde,Médio
+176,Operador de Balcão de Perecíveis,Atendimento & Apoio,Serviços,Médio
+177,Motorista de Automóveis – PCD,Transporte & Estoque,Logística,Médio
+178,Soldador Mig – Tig,Manutenção & Técnica,Indústria,Médio
+179,Maçariqueiro,Atendimento & Apoio,Serviços,Médio
+180,Operador de Balcão de Açougue,Alimentos & Varejo,Comércio,Médio
+181,Operador de Balcão de Padaria,Atendimento & Apoio,Serviços,Médio
+182,Operador de Empilhadeira – PCD,Transporte & Estoque,Logística,Médio
+183,Encarregado de Manobra Marítima,Obras & Infraestrutura,Construção Civil,Médio
+184,Operador de Balcão de Salgados,Atendimento & Apoio,Serviços,Médio
+185,Sinaleiro,Obras & Infraestrutura,Construção Civil,Médio
+186,Assistente de Vendas (Temporária 150d),Vendas & Varejo,Comércio,Superior
+187,Atendente de Fatiados e Padaria,Atendimento & Apoio,Serviços,Médio
+188,Auxiliar de Bar,Atendimento & Apoio,Serviços,Fundamental
+189,Auxiliar de Desenvolvimento Infantil,Atendimento & Apoio,Serviços,Superior
+190,Eletricista Fc (Força e Controle),Manutenção & Técnica,Indústria,Técnico
+191,Operador de Guindaste Móvel,Atendimento & Apoio,Serviços,Médio
+192,Patisseiro,Atendimento & Apoio,Serviços,Médio
+193,Pintor Industrial,Obras & Infraestrutura,Construção Civil,Médio
+194,Agente de Estação (Vaga Exclusiva para Jovem Aprendiz),"Admin, RH & Finanças",Serviços,Médio
+195,Ajudante de Armazém,Atendimento & Apoio,Serviços,Médio
+196,Ajudante de Açougue,Alimentos & Varejo,Comércio,Médio
+197,Ajudante de Cozinha (PCD),Alimentação & Turismo,Serviços,Médio
+198,Ajudante de Distribuição,Atendimento & Apoio,Serviços,Médio
+199,Analista de Marketing,"Admin, RH & Finanças",Serviços,Superior
+200,Analista de Negócios,"Admin, RH & Finanças",Serviços,Superior
+201,Ascensorista (PCD),Atendimento & Apoio,Serviços,Médio
+202,Assistente Contábil,"Admin, RH & Finanças",Serviços,Superior
+203,Assistente Fiscal,"Admin, RH & Finanças",Serviços,Superior
+204,Assistente de Recursos Humanos,"Admin, RH & Finanças",Serviços,Superior
+205,Auxiliar de Apoio À Estrutura Escolar (PCD),Atendimento & Apoio,Serviços,Médio
+206,Auxiliar de Limpeza (PCD),Portaria & Facilities,Serviços,Médio
+207,Auxiliar de Montagem Óptica,Atendimento & Apoio,Serviços,Médio
+208,Auxiliar de Recursos Humanos,"Admin, RH & Finanças",Serviços,Médio
+209,Auxiliar de Surfaçagem,Atendimento & Apoio,Serviços,Médio
+210,Auxiliar de Topógrafo,Obras & Infraestrutura,Construção Civil,Técnico
+211,Capoteiro Automotivo,Manutenção & Técnica,Indústria,Médio
+212,Chefe de Departamento de Pessoal,Atendimento & Apoio,Serviços,Superior
+213,Copeiro de Restaurante (PCD),Alimentação & Turismo,Serviços,Médio
+214,Encarregado de Construção Civil e Manutenção,Obras & Infraestrutura,Construção Civil,Médio
+215,Encarregado de Montagem,Obras & Infraestrutura,Construção Civil,Médio
+216,Inspetor de Qualidade,Atendimento & Apoio,Serviços,Técnico
+217,Inspetor de Soldagem,Obras & Infraestrutura,Construção Civil,Técnico
+218,Locutor em Supermercado,Vendas & Varejo,Comércio,Médio
+219,Mecânico de Veículos,Manutenção & Técnica,Indústria,Médio
+220,Mestre de Obras,Obras & Infraestrutura,Construção Civil,Médio
+221,Montador de Andaimes (Edificações),Obras & Infraestrutura,Construção Civil,Médio
+222,Motorista Entregador,Transporte & Estoque,Logística,Médio
+223,Motorista de Van,Transporte & Estoque,Logística,Médio
+224,Operador de Betoneira,Obras & Infraestrutura,Construção Civil,Médio
+225,Operador de Guincho Estático,Transporte & Estoque,Logística,Médio
+226,Operador de Martelo de Cravação de Estacas Offshore,Obras & Infraestrutura,Construção Civil,Médio
+227,Pintor Predial,Obras & Infraestrutura,Construção Civil,Médio
+228,Promotor de Vendas (Cartão),Vendas & Varejo,Comércio,Médio
+229,Recepcionista Secretária,"Admin, RH & Finanças",Serviços,Médio
+230,Repositor de Frios,Vendas & Varejo,Comércio,Médio
+231,Servente de Obras,Obras & Infraestrutura,Construção Civil,Médio
+232,Técnico de Segurança do Trabalho,"Admin, RH & Finanças",Serviços,Técnico

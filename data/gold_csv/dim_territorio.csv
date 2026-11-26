@@ -1,0 +1,14 @@
+﻿sk_territorio,cod_ibge,nivel,nome,uf,regiao
+1,2927408,Município,Salvador (BA),BA,Nordeste
+2,29,UF,Bahia,BA,Nordeste
+3,1,País,Brasil,BR,Brasil
+4,2927408,Prefeitura-Bairro,Centro / Brotas,BA,Salvador
+5,2927408,Prefeitura-Bairro,Subúrbio / Ilhas,BA,Salvador
+6,2927408,Prefeitura-Bairro,Cajazeiras,BA,Salvador
+7,2927408,Prefeitura-Bairro,Itapuã / Ipitanga,BA,Salvador
+8,2927408,Prefeitura-Bairro,Cidade Baixa,BA,Salvador
+9,2927408,Prefeitura-Bairro,Barra / Pituba,BA,Salvador
+10,2927408,Prefeitura-Bairro,Liberdade / São Caetano,BA,Salvador
+11,2927408,Prefeitura-Bairro,Cabula / Tancredo Neves,BA,Salvador
+12,2927408,Prefeitura-Bairro,Pau da Lima,BA,Salvador
+13,2927408,Prefeitura-Bairro,Valéria,BA,Salvador

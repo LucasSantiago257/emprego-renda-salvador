@@ -1,0 +1,102 @@
+================================================================================
+FONTES UTILIZADAS NA APRESENTAÇÃO
+Projeto: Observatório de Emprego e Renda na Cidade de Salvador (BA)
+Código IBGE do Município: 2927408 (CAGED: 292740)
+Data de consolidação: 23/11/2026
+================================================================================
+
+1. IBGE — PNAD CONTÍNUA TRIMESTRAL (EXTRAÇÃO AO VIVO VIA API SIDRA v3)
+--------------------------------------------------------------------------------
+Portal SIDRA: https://sidra.ibge.gov.br/
+Documentação API v3: https://servicodados.ibge.gov.br/api/docs/agregados?versao=3
+Nota Técnica IBGE nº 02/2025 (Reponderação da série histórica pelo Censo 2022):
+  https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html
+IBGE Cidades / CEMPRE Salvador (salário médio em SM e pessoal ocupado formal):
+  https://cidades.ibge.gov.br/brasil/ba/salvador/panorama
+IPCA RM Salvador (deflator referenciado no pipeline ETL — Tabela SIDRA 7060):
+  https://sidra.ibge.gov.br/tabela/7060
+
+Endpoints exatos consultados por scripts/fetch_ibge_sidra.py (2021Q1–2026Q3):
+  - t4099_desocupacao_subutilizacao:
+    https://servicodados.ibge.gov.br/api/v3/agregados/4099/periodos/202101|202102|202103|202104|202201|202202|202203|202204|202301|202302|202303|202304|202401|202402|202403|202404|202501|202502|202503|202504|202601|202602|202603/variaveis/4099|4114|4116|4118?localidades=N1[1]|N3[29]|N6[2927408]
+  - t4094_idade_forca_informalidade:
+    https://servicodados.ibge.gov.br/api/v3/agregados/4094/periodos/202101|202102|202103|202104|202201|202202|202203|202204|202301|202302|202303|202304|202401|202402|202403|202404|202501|202502|202503|202504|202601|202602|202603/variaveis/1641|4088|4090|4092|4094|4096|4099|12466|4723?localidades=N1[1]|N3[29]|N6[2927408]&classificacao=58[all]
+  - t5437_rendimento_por_idade:
+    https://servicodados.ibge.gov.br/api/v3/agregados/5437/periodos/202101|202102|202103|202104|202201|202202|202203|202204|202301|202302|202303|202304|202401|202402|202403|202404|202501|202502|202503|202504|202601|202602|202603/variaveis/5932|5933?localidades=N1[1]|N3[29]|N6[2927408]&classificacao=58[all]
+  - t5436_rendimento_por_sexo:
+    https://servicodados.ibge.gov.br/api/v3/agregados/5436/periodos/202101|202102|202103|202104|202201|202202|202203|202204|202301|202302|202303|202304|202401|202402|202403|202404|202501|202502|202503|202504|202601|202602|202603/variaveis/5933?localidades=N1[1]|N3[29]|N6[2927408]&classificacao=2[all]
+  - t4095_instrucao_desocup_informal:
+    https://servicodados.ibge.gov.br/api/v3/agregados/4095/periodos/202101|202102|202103|202104|202201|202202|202203|202204|202301|202302|202303|202304|202401|202402|202403|202404|202501|202502|202503|202504|202601|202602|202603/variaveis/4099|12466?localidades=N6[2927408]&classificacao=1568[all]
+  - t5438_rendimento_por_instrucao:
+    https://servicodados.ibge.gov.br/api/v3/agregados/5438/periodos/202101|202102|202103|202104|202201|202202|202203|202204|202301|202302|202303|202304|202401|202402|202403|202404|202501|202502|202503|202504|202601|202602|202603/variaveis/5933?localidades=N6[2927408]&classificacao=1568[all]
+  - t6397_subutilizacao_idade_ba_br:
+    https://servicodados.ibge.gov.br/api/v3/agregados/6397/periodos/202101|202102|202103|202104|202201|202202|202203|202204|202301|202302|202303|202304|202401|202402|202403|202404|202501|202502|202503|202504|202601|202602|202603/variaveis/4099|4118?localidades=N1[1]|N3[29]&classificacao=58[all]
+
+2. NOVO CAGED, RAIS E MERCADO FORMAL (MTE / SEI-BA / PREFEITURA DE SALVADOR)
+--------------------------------------------------------------------------------
+- Ministério do Trabalho e Emprego (MTE) — Novo CAGED (Estatísticas do Trabalho):
+  https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged
+- MTE / PDET — Microdados Novo CAGED (FTP público referenciado na arquitetura ETL):
+  ftp://ftp.mtps.gov.br/pdet/microdados/NOVO CAGED/
+- MTE — RAIS (Relação Anual de Informações Sociais — Estoque CLT + Estatutários):
+  https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/rais
+- SEI-BA (Superintendência de Estudos Econômicos e Sociais da Bahia) — InfoVis Mercado de Trabalho:
+  https://infovis.sei.ba.gov.br/mt/
+- SEI-BA — Boletins Mensais e Anuais CAGED / Conjuntura do Mercado de Trabalho:
+  https://www.sei.ba.gov.br/
+  https://www.ba.gov.br/
+- Banco do Nordeste (BNB / ETENE) — Consolidações regionais Novo CAGED:
+  https://www.bnb.gov.br/
+- Prefeitura de Salvador (SEMDEC / SalvadorPar) — Balanços anuais de emprego formal e SIMM:
+  https://www.salvador.ba.gov.br/
+  https://salvadorpar.com.br/
+- Base dos Dados (repositório aberto referenciado para BigQuery CAGED/RAIS):
+  https://basedosdados.org/dataset/562b56a3-0b01-4735-a049-eeac5681f056
+
+3. INTERMEDIAÇÃO E VAGAS REAIS — SIMM SALVADOR E SINEBAHIA (270 PERFIS / 1.636 POSTOS)
+--------------------------------------------------------------------------------
+- Portal Salvador Digital (SIMM — Serviço Municipal de Intermediação de Mão de Obra):
+  https://salvadordigital.salvador.ba.gov.br/
+- SETRE-BA / SineBahia (Secretaria do Trabalho, Emprego, Renda e Esporte da Bahia):
+  https://www.ba.gov.br/trabalho/sinebahia
+  https://servicos.ba.gov.br/
+- Portal Emprega Brasil (MTE):
+  https://empregabrasil.mte.gov.br/
+
+Boletins oficiais do SIMM Salvador extraídos via API WordPress (scripts/fetch_vagas_salvador.py):
+  - https://salvador.ba.gov.br/simm-oferece-453-vagas-de-emprego-em-salvador-nesta-sexta-feira-16/
+  - https://salvador.ba.gov.br/simm-oferece-472-vagas-de-emprego-em-salvador-nesta-sexta-feira-23/
+  - https://salvador.ba.gov.br/simm-oferece-474-vagas-de-emprego-em-salvador-nesta-quinta-feira-22-com-300-para-telemarketing/
+  - https://salvador.ba.gov.br/simm-oferece-488-vagas-de-emprego-em-salvador-nesta-quarta-feira-21/
+  - https://salvador.ba.gov.br/simm-oferece-493-vagas-de-emprego-em-salvador-na-segunda-feira-19/
+  - https://salvador.ba.gov.br/simm-oferece-499-vagas-para-a-proxima-quinta-feira-15/
+  - https://salvador.ba.gov.br/simm-oferece-513-vagas-de-emprego-em-salvador-nesta-terca-feira-20-com-300-para-telemarketing/
+  - https://salvador.ba.gov.br/simm-oferece-540-vagas-de-emprego-em-salvador-nesta-quarta-feira-14/
+
+Boletins diários do SineBahia Salvador extraídos (scripts/fetch_vagas_salvador.py):
+  - https://vagasnabahia.com.br/vagas-com-e-sem-experiencia-sinebahia-abre-254-vagas-para-seunda-feira-16-11/
+  - https://vagasnabahia.com.br/vagas-com-e-sem-experiencia-sinebahia-divulga-189-vagas-para-terca-feira-24-11/
+  - https://vagasnabahia.com.br/vagas-com-e-sem-experiencia-sinebahia-divulga-193-vagas-para-sexta-feira-13-11/
+  - https://vagasnabahia.com.br/vagas-com-e-sem-experiencia-sinebahia-divulga-210-vagas-para-quinta-feira-12-11/
+  - https://vagasnabahia.com.br/vagas-com-e-sem-experiencia-sinebahia-divulga-237-vaas-para-terca-feira-17-11/
+  - https://vagasnabahia.com.br/vagas-com-e-sem-experiencia-sinebahia-divulga-246-vagas-para-quarta-feira-18-11/
+  - https://vagasnabahia.com.br/vagas-com-e-sem-experiencia-sinebahia-divulga-258-vagas-para-quinta-feira-19-11/
+  - https://vagasnabahia.com.br/vagas-com-e-sem-experiencia-sinebahia-divulga-261-vagas-para-segunda-feira-23-11/
+
+4. LEGISLAÇÃO, PRIVACIDADE E GOVERNANÇA DE DADOS
+--------------------------------------------------------------------------------
+- Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018):
+  https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
+- Lei de Acesso à Informação (LAI — Lei nº 12.527/2011):
+  https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm
+- Autoridade Nacional de Proteção de Dados (ANPD — Guias Orientativos e RIPD):
+  https://www.gov.br/anpd/pt-br
+
+5. FERRAMENTAS E REFERÊNCIAS TÉCNICAS DA APRESENTAÇÃO
+--------------------------------------------------------------------------------
+- Slidev (Framework da apresentação):
+  https://sli.dev/
+- Scripts reprodutíveis no repositório:
+  - scripts/fetch_ibge_sidra.py (extração IBGE SIDRA -> data/ibge_salvador.json)
+  - scripts/build_presentation_data.py (compilação IBGE+CAGED -> data/presentation_data.ts)
+  - scripts/fetch_vagas_salvador.py (extração SIMM+SineBahia -> data/vagas_salvador.json)

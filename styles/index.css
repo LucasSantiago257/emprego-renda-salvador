@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root {
+  --ssa-navy: #0f2942;
+  --ssa-navy-deep: #091a2b;
+  --ssa-teal: #0d9488;
+  --ssa-amber: #d97706;
+  --ssa-coral: #dc2626;
+  --ssa-slate: #475569;
+  --ssa-bg: #f8fafc;
+  --ssa-card: #ffffff;
+  --ssa-border: #e2e8f0;
+  --slidev-theme-primary: #0f2942;
+}
+
+/* Remove any stray Slidev top-corner Goto/autocomplete list when closed */
+#slidev-goto-dialog.-top-20,
+#slidev-goto-dialog:not(.top-5) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.slidev-layout {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--ssa-bg);
+  color: #0f172a;
+  padding: 1.45rem 2.2rem 1rem 2.2rem !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.slidev-layout h1 {
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: var(--ssa-navy);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0 0 0.25rem 0;
+  flex-shrink: 0;
+}
+
+.slidev-layout h2 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ssa-navy);
+  margin: 0 0 0.2rem 0;
+}
+
+.slidev-layout h3 {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f2942;
+  margin: 0 0 0.15rem 0;
+}
+
+.slidev-layout p,
+.slidev-layout li {
+  font-size: 0.78rem;
+  line-height: 1.38;
+  color: #334155;
+  margin: 0;
+}
+
+.slidev-layout code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74em;
+  background: #f1f5f9;
+  padding: 0.05rem 0.28rem;
+  border-radius: 4px;
+  color: #0f2942;
+}
+
+/* Dark Hero Covers & End Slide */
+.slidev-layout.cover,
+.slidev-layout.end {
+  background: linear-gradient(135deg, #071422 0%, #0f2942 56%, #114b47 100%) !important;
+  color: #f8fafc !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  text-align: left !important;
+  letter-spacing: normal !important;
+}
+
+.slidev-layout.cover h1,
+.slidev-layout.end h1 {
+  color: #ffffff !important;
+}
+
+.slidev-layout.cover p,
+.slidev-layout.end p {
+  color: #cbd5e1 !important;
+}
+
+/* Subtitle & Kicker */
+.ssa-lead {
+  font-size: 0.8rem;
+  color: #475569;
+  margin-bottom: 0.65rem;
+  flex-shrink: 0;
+}
+
+/* Flex body container so footer NEVER overlaps */
+.ssa-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Clean cards */
+.ssa-card {
+  background: var(--ssa-card);
+  border: 1px solid var(--ssa-border);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  box-shadow: 0 1px 2px rgba(15, 41, 66, 0.05);
+}
+
+.ssa-card-navy { border-left: 3.5px solid var(--ssa-navy); }
+.ssa-card-teal { border-left: 3.5px solid var(--ssa-teal); }
+.ssa-card-amber { border-left: 3.5px solid var(--ssa-amber); }
+.ssa-card-coral { border-left: 3.5px solid var(--ssa-coral); }
+
+.ssa-pill {
+  display: inline-block;
+  font-size: 0.63rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.ssa-pill-teal { background: #ccfbf1; color: #0f766e; }
+.ssa-pill-amber { background: #fef3c7; color: #b45309; }
+.ssa-pill-coral { background: #fee2e2; color: #b91c1c; }
+
+/* Non-overlapping flex footer */
+.ssa-footer {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.62rem;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.ssa-footer > span:last-child {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #475569;
+}
+
+/* Compact crisp tables */
+.slidev-layout table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.71rem;
+}
+.slidev-layout th {
+  background: #0f2942;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.34rem 0.5rem;
+}
+.slidev-layout td {
+  padding: 0.32rem 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: #1e293b;
+  vertical-align: top;
+}
+.slidev-layout tr:nth-child(even) td {
+  background: #f1f5f9;
+}
+
+/* Crisp SVG rendering */
+svg {
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+}
+
+svg text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
