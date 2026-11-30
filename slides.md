@@ -276,101 +276,6 @@ Notas do apresentador (Slide 7):
 
 ---
 
-# Como Tratamos os Dados: Pipeline ETL/ELT Executado no Projeto
-
-<div class="ssa-lead">Cada número e vaga exibidos nesta apresentação passou por 5 etapas automatizadas de coleta, validação, limpeza e modelagem.</div>
-
-<div class="ssa-body">
-<SvgEtlPipeline />
-<div class="grid grid-cols-3 gap-2.5">
-<div class="ssa-card ssa-card-amber">
-<h3>Caso Real 1: Lacuna IBGE (Pandemia)</h3>
-<p class="mt-0.5">Entre <strong>2T/2020 e 1T/2022</strong>, o IBGE suspendeu o recorte municipal <code>N6</code> na coleta telefônica. <strong>O que fizemos:</strong> mantivemos <code>null</code> sem imputação artificial e usamos a Bahia como referência.</p>
-</div>
-<div class="ssa-card ssa-card-navy">
-<h3>Caso Real 2: Escopo BA × Salvador</h3>
-<p class="mt-0.5">Releases misturavam admissões da Bahia (1,04M) com o saldo de Salvador (+30,4k), e boletins misturavam interior/MG. <strong>O que fizemos:</strong> aplicamos checagem aritmética e filtro estrito para Salvador.</p>
-</div>
-<div class="ssa-card ssa-card-coral">
-<h3>Caso Real 3: Censo 2022 e Nulos</h3>
-<p class="mt-0.5">Extraímos a série já reponderada pelo <strong>Censo 2022 (NT 02/2025)</strong> em valores reais (IPCA) e convertemos salários <em>"A combinar"</em> em <code>null</code> para não distorcer a média das 270 vagas.</p>
-</div>
-</div>
-</div>
-
-<div class="ssa-footer">
-<span>Fonte: IBGE API SIDRA v3 · MTE / Novo CAGED · RAIS · API SIMM Salvador · Boletins SineBahia.</span>
-<span><SlideCurrentNo /> / <SlidesTotal /></span>
-</div>
-
-<!--
-Notas do apresentador (Slide 8):
-- Fale com propriedade sobre o que NÓS fizemos de verdade no tratamento:
-  1. Na pandemia (2T/2020 a 1T/2022), descobrimos a lacuna oficial do IBGE para Salvador e optamos por preservar nulo em vez de inventar dado.
-  2. No CAGED e no SineBahia, nossos scripts barraram mistura de números estaduais e vagas de outras cidades (Camaçari, Feira, Congonhas-MG).
-  3. Nas 270 vagas, tratamos "A combinar" como nulo numérico para que a média real (R$ 2.009) refletisse apenas salários efetivamente informados.
--->
-
----
-
-# Como Remediar: 3 Alavancas Preditivas para Reter Jovens na CLT
-
-<div class="ssa-lead">Com a base higienizada, o Observatório sai do retrovisor descritivo e antecipa onde qualificar e intermediar em Salvador.</div>
-
-<div class="ssa-body">
-<div class="grid grid-cols-3 gap-3 flex-1">
-<div class="ssa-card ssa-card-teal flex flex-col justify-between">
-<div>
-<span class="ssa-pill ssa-pill-teal mb-1.5">Alavanca 1 · Sazonalidade</span>
-<h3>Antecipar Picos de Verão &amp; Carnaval</h3>
-<p class="mt-1.5"><strong>Modelo:</strong> <code>Prophet / SARIMAX</code> com calendário móvel do Carnaval, fluxo aéreo e séries CAGED de Serviços e Comércio.</p>
-<p class="mt-1.5"><strong>Remediação:</strong> abrir turmas rápidas do <em>Treinar para Empregar</em> <strong>60–90 dias antes</strong> da alta estação (hotelaria, gastronomia, eventos, vendas) para que o jovem chegue pronto à contratação.</p>
-</div>
-<div class="pt-2 mt-2 border-t border-slate-100 text-[0.7rem] font-semibold text-teal-800">Meta: converter vagas temporárias em retenção CLT</div>
-</div>
-
-<div class="ssa-card ssa-card-amber flex flex-col justify-between">
-<div>
-<span class="ssa-pill ssa-pill-amber mb-1.5">Alavanca 2 · Skill-Gap NLP</span>
-<h3>Alinhar Cursos às Vagas Reais</h3>
-<p class="mt-1.5"><strong>Modelo:</strong> <code>BERTimbau + Embeddings</code> comparando textos de vagas abertas (SIMM/portais) com a escolaridade dos candidatos.</p>
-<p class="mt-1.5"><strong>Remediação:</strong> atualizar trimestralmente as trilhas <strong>SENAI/SENAC</strong> com microcredenciais digitais (Excel, atendimento digital, logística, NR) e programas de <strong>Jovem Aprendiz</strong> sem exigir CTPS prévia.</p>
-</div>
-<div class="pt-2 mt-2 border-t border-slate-100 text-[0.7rem] font-semibold text-amber-800">Meta: eliminar o descompasso Ensino Médio → Vaga</div>
-</div>
-
-<div class="ssa-card ssa-card-coral flex flex-col justify-between">
-<div>
-<span class="ssa-pill ssa-pill-coral mb-1.5">Alavanca 3 · Busca Ativa</span>
-<h3>Priorizar Jovens 18–24 por Território</h3>
-<p class="mt-1.5"><strong>Modelo:</strong> <code>LightGBM + SHAP</code> estimando risco de informalidade e desocupação prolongada por <strong>Prefeitura-Bairro</strong>.</p>
-<p class="mt-1.5"><strong>Remediação:</strong> direcionar <strong>busca ativa afirmativa</strong> via CRAS/SIMM, auxílio-transporte e mentoria de primeiro emprego — <strong>jamais</strong> para barrar ou classificar negativamente candidatos.</p>
-</div>
-<div class="pt-2 mt-2 border-t border-slate-100 text-[0.7rem] font-semibold text-red-800">Meta: reduzir desocupação juvenil de 23,3% para &lt;15%</div>
-</div>
-</div>
-
-<div class="ssa-card ssa-card-navy !py-2 flex items-center justify-between">
-<span class="text-[0.74rem] text-slate-700"><strong>Camada Descritiva Integrada:</strong> acompanha mensalmente saldo CLT por CNAE, taxa de conversão do SIMM (encaminhados → colocados), rotatividade e renda real deflacionada.</span>
-</div>
-</div>
-
-<div class="ssa-footer">
-<span>Fonte: IBGE API SIDRA v3 · MTE / Novo CAGED · SEMDEC / SIMM Salvador · SENAI / SENAC.</span>
-<span><SlideCurrentNo /> / <SlidesTotal /></span>
-</div>
-
-<!--
-Notas do apresentador (Slide 8):
-- Respondemos à terceira provocação: O QUE PODEMOS FAZER PARA REMEDIAR?
-- Unimos políticas que Salvador JÁ tem (SIMM, Treinar para Empregar, parceria SENAI/SENAC, CRAS) com inteligência preditiva:
-  1. Qualificar 60–90 dias ANTES do Verão/Carnaval;
-  2. Usar NLP nas descrições de vagas para ensinar exatamente o que as empresas pedem;
-  3. Usar classificação territorial (Prefeitura-Bairro) para busca ativa afirmativa de jovens de 18–24 anos com auxílio-transporte.
--->
-
----
-
 # Protótipo Interativo: Painel de Decisão SEMDEC / SIMM
 
 <div class="ssa-lead">Clique nos botões de faixa etária para simular a navegação executiva — dados reais do IBGE (2025–2026*) e CAGED (2025).</div>
@@ -385,57 +290,9 @@ Notas do apresentador (Slide 8):
 </div>
 
 <!--
-Notas do apresentador (Slide 9):
+Notas do apresentador (Slide 8):
 - INTERAÇÃO AO VIVO! Clique nos filtros ("18–24 anos", "25–39 anos", "40–59 anos", "60+ anos", "Todos") para demonstrar como um diretor ou secretário municipal navega do dado macro ao recorte acionável em segundos.
 - Note como a recomendação prescritiva e o nível de alerta se adaptam automaticamente a cada faixa etária.
--->
-
----
-
-# Data Storytelling: Como Comunicar a Diretores Não Técnicos
-
-<div class="ssa-lead">Sem jargão estatístico: uma narrativa em 3 atos que traduz métricas complexas em decisão orçamentária imediata.</div>
-
-<div class="ssa-body">
-<div class="grid grid-cols-3 gap-3 flex-1">
-<div v-click class="ssa-card ssa-card-teal flex flex-col justify-between">
-<div>
-<span class="ssa-pill ssa-pill-teal mb-2">Ato 1 · A Conquista</span>
-<h2 class="!text-[0.95rem] !mb-2">"Salvador voltou a ser motor de empregos no Nordeste"</h2>
-<p>Em quatro anos, derrubamos o desemprego pela metade — de <strong>17,9%</strong> para a mínima histórica de <strong>8,1%</strong> — e acumulamos <strong>+169 mil vagas CLT</strong> desde 2021, superando 707 mil empregos formais ativos.</p>
-</div>
-<div class="bg-teal-50 rounded-lg px-2.5 py-2 mt-2 text-[0.71rem] text-teal-900"><strong>Efeito na diretoria:</strong> valida o que já funciona e gera abertura para o próximo passo.</div>
-</div>
-
-<div v-click class="ssa-card ssa-card-coral flex flex-col justify-between">
-<div>
-<span class="ssa-pill ssa-pill-coral mb-2">Ato 2 · A Provocação</span>
-<h2 class="!text-[0.95rem] !mb-2">"Mas a prosperidade ainda não alcança nossos jovens"</h2>
-<p>Quase <strong>4 em cada 10</strong> trabalhadores (<strong>501 mil</strong>) seguem informais, e <strong>1 em cada 4 jovens</strong> de 18–24 anos continua sem trabalho (<strong>23,3%</strong>), ganhando menos da metade dos adultos (R$ 1.762 vs. R$ 4.014).</p>
-</div>
-<div class="bg-red-50 rounded-lg px-2.5 py-2 mt-2 text-[0.71rem] text-red-900"><strong>Efeito na diretoria:</strong> cria urgência clara — o gargalo é acesso e qualificação, não falta de vaga.</div>
-</div>
-
-<div v-click class="ssa-card ssa-card-amber flex flex-col justify-between">
-<div>
-<span class="ssa-pill ssa-pill-amber mb-2">Ato 3 · A Decisão</span>
-<h2 class="!text-[0.95rem] !mb-2">"Qualificar antes da alta estação e focar nos 18–24"</h2>
-<p>Direcionar o orçamento do <em>Treinar para Empregar</em> com 60 dias de antecedência para <strong>Serviços e Construção</strong> (90% das vagas), guiado pelas <em>skills</em> reais das vagas e medido por colocação formal no SIMM.</p>
-</div>
-<div class="bg-amber-50 rounded-lg px-2.5 py-2 mt-2 text-[0.71rem] text-amber-900"><strong>Efeito na diretoria:</strong> transforma verba social em retorno fiscal, renda real e produtividade.</div>
-</div>
-</div>
-</div>
-
-<div class="ssa-footer">
-<span>Fonte: IBGE API SIDRA v3 · MTE / Novo CAGED · RAIS · SEMDEC / SIMM Salvador.</span>
-<span><SlideCurrentNo /> / <SlidesTotal /></span>
-</div>
-
-<!--
-Notas do apresentador (Slide 10):
-- Este slide traduz todo o trabalho técnico para a mesa de decisão de diretores não técnicos.
-- Repare que não citamos "Prophet", "BERTimbau" ou "Schema-on-Read" na fala executiva: focamos em conquista comprovada, tensão humana/econômica e alocação inteligente de recursos públicos.
 -->
 
 ---
@@ -473,7 +330,7 @@ Notas do apresentador (Slide 10):
 </div>
 
 <!--
-Notas do apresentador (Slide 12):
+Notas do apresentador (Slide 9):
 - Destaque o que NÓS efetivamente aplicamos para gerar esta apresentação com rigor ético e conformidade LGPD:
   1. Zero PII (nenhum CPF, nome ou endereço) foi baixado ou salvo no projeto.
   2. Dados sensíveis como gênero e raça/cor foram tratados somente em totais agregados oficiais para evidenciar desigualdades.
@@ -511,7 +368,7 @@ layout: end
 </div>
 
 <!--
-Notas do apresentador (Slide 12 — Encerramento):
+Notas do apresentador (Slide 10 — Encerramento):
 - Retome a provocação inicial para fechar o arco narrativo: o recorde de empregos de Salvador só vira desenvolvimento sustentável se incluirmos os 41 mil jovens desocupados e os 501 mil informais.
 - Agradeça e abra para perguntas da banca/diretoria!
 -->
