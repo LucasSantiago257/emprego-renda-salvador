@@ -220,58 +220,60 @@ Notas do apresentador (Slide 5):
 
 ---
 
-# A Arquitetura Construída: Lakehouse (Data Lake + Data Warehouse)
+# Como Remediar: 3 Alavancas Preditivas para Reter Jovens na CLT
 
-<div class="ssa-lead">Para gerar os dados desta apresentação, integramos séries estruturadas (IBGE/CAGED) a textos livres de vagas (SIMM/SineBahia) em 3 camadas.</div>
+<div class="ssa-lead">Com a base higienizada, o Observatório sai do retrovisor descritivo e antecipa onde qualificar e intermediar em Salvador.</div>
 
 <div class="ssa-body">
-<SvgLakehouseArch />
-<div class="grid grid-cols-12 gap-2.5 items-stretch">
-<div class="col-span-8 bg-white border border-slate-200 rounded-xl p-2 shadow-sm">
-<table>
-<thead>
-<tr>
-<th style="width:18%">Dimensão</th>
-<th style="width:41%">Data Lake (Bronze e Silver aplicadas)</th>
-<th style="width:41%">Data Warehouse (Gold aplicada)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Esquema</strong></td>
-<td><em>Schema-on-Read</em> — JSONs e HTMLs brutos preservados</td>
-<td><em>Schema-on-Write</em> — Star Schema validado (11 CSVs)</td>
-</tr>
-<tr>
-<td><strong>O que entrou</strong></td>
-<td>API SIDRA + <strong>804 textos brutos</strong> de vagas SIMM/SineBahia</td>
-<td><strong>4 tabelas fato</strong> e <strong>7 dimensões</strong> limpas com chaves <code>sk_*</code></td>
-</tr>
-<tr>
-<td><strong>Papel real</strong></td>
-<td>Ingestão auditável, limpeza textual e extração de 28 <em>skills</em></td>
-<td>Alimentar os gráficos SVG, o painel e os CSVs de BI/SQL</td>
-</tr>
-</tbody>
-</table>
+<div class="grid grid-cols-3 gap-3 flex-1">
+<div class="ssa-card ssa-card-teal flex flex-col justify-between">
+<div>
+<span class="ssa-pill ssa-pill-teal mb-1.5">Alavanca 1 · Sazonalidade</span>
+<h3>Antecipar Picos de Verão &amp; Carnaval</h3>
+<p class="mt-1.5"><strong>Modelo:</strong> <code>Prophet / SARIMAX</code> com calendário móvel do Carnaval, fluxo aéreo e séries CAGED de Serviços e Comércio.</p>
+<p class="mt-1.5"><strong>Remediação:</strong> abrir turmas rápidas do <em>Treinar para Empregar</em> <strong>60–90 dias antes</strong> da alta estação (hotelaria, gastronomia, eventos, vendas) para que o jovem chegue pronto à contratação.</p>
 </div>
-<div class="col-span-4 ssa-card ssa-card-navy flex flex-col justify-center">
-<h3>Por que usamos os dois?</h3>
-<p class="mt-1">O <strong>Data Lake</strong> permitiu coletar e minerar os textos dos boletins do SIMM e SineBahia; o <strong>Data Warehouse</strong> entregou o <em>Star Schema</em> padronizado que alimenta cada gráfico desta tela.</p>
+<div class="pt-2 mt-2 border-t border-slate-100 text-[0.7rem] font-semibold text-teal-800">Meta: converter vagas temporárias em retenção CLT</div>
 </div>
+
+<div class="ssa-card ssa-card-amber flex flex-col justify-between">
+<div>
+<span class="ssa-pill ssa-pill-amber mb-1.5">Alavanca 2 · Skill-Gap NLP</span>
+<h3>Alinhar Cursos às Vagas Reais</h3>
+<p class="mt-1.5"><strong>Modelo:</strong> <code>BERTimbau + Embeddings</code> comparando textos de vagas abertas (SIMM/portais) com a escolaridade dos candidatos.</p>
+<p class="mt-1.5"><strong>Remediação:</strong> atualizar trimestralmente as trilhas <strong>SENAI/SENAC</strong> com microcredenciais digitais (Excel, atendimento digital, logística, NR) e programas de <strong>Jovem Aprendiz</strong> sem exigir CTPS prévia.</p>
+</div>
+<div class="pt-2 mt-2 border-t border-slate-100 text-[0.7rem] font-semibold text-amber-800">Meta: eliminar o descompasso Ensino Médio → Vaga</div>
+</div>
+
+<div class="ssa-card ssa-card-coral flex flex-col justify-between">
+<div>
+<span class="ssa-pill ssa-pill-coral mb-1.5">Alavanca 3 · Busca Ativa</span>
+<h3>Priorizar Jovens 18–24 por Território</h3>
+<p class="mt-1.5"><strong>Modelo:</strong> <code>LightGBM + SHAP</code> estimando risco de informalidade e desocupação prolongada por <strong>Prefeitura-Bairro</strong>.</p>
+<p class="mt-1.5"><strong>Remediação:</strong> direcionar <strong>busca ativa afirmativa</strong> via CRAS/SIMM, auxílio-transporte e mentoria de primeiro emprego — <strong>jamais</strong> para barrar ou classificar negativamente candidatos.</p>
+</div>
+<div class="pt-2 mt-2 border-t border-slate-100 text-[0.7rem] font-semibold text-red-800">Meta: reduzir desocupação juvenil de 23,3% para &lt;15%</div>
+</div>
+</div>
+
+<div class="ssa-card ssa-card-navy !py-2 flex items-center justify-between">
+<span class="text-[0.74rem] text-slate-700"><strong>Camada Descritiva Integrada:</strong> acompanha mensalmente saldo CLT por CNAE, taxa de conversão do SIMM (encaminhados → colocados), rotatividade e renda real deflacionada.</span>
 </div>
 </div>
 
 <div class="ssa-footer">
-<span>Fonte: IBGE API SIDRA v3 · MTE / Novo CAGED · RAIS · SIMM Salvador · Boletins SineBahia.</span>
+<span>Fonte: IBGE API SIDRA v3 · MTE / Novo CAGED · SEMDEC / SIMM Salvador · SENAI / SENAC.</span>
 <span><SlideCurrentNo /> / <SlidesTotal /></span>
 </div>
 
 <!--
 Notas do apresentador (Slide 7):
-- Destaque que esta arquitetura não ficou só no papel: nós efetivamente executamos as 3 camadas para construir esta apresentação.
-- Na Bronze/Silver (Data Lake), baixamos os JSONs brutos da API do IBGE e os textos HTML dos boletins do SIMM e SineBahia (804 vagas brutas -> 270 perfis únicos e 28 skills).
-- Na Gold (Data Warehouse), modelamos e geramos os 11 CSVs em Star Schema (4 fatos + 7 dimensões) e os datasets tipados que alimentam os gráficos ao vivo.
+- Respondemos à terceira provocação: O QUE PODEMOS FAZER PARA REMEDIAR?
+- Unimos políticas que Salvador JÁ tem (SIMM, Treinar para Empregar, parceria SENAI/SENAC, CRAS) com inteligência preditiva:
+  1. Qualificar 60–90 dias ANTES do Verão/Carnaval;
+  2. Usar NLP nas descrições de vagas para ensinar exatamente o que as empresas pedem;
+  3. Usar classificação territorial (Prefeitura-Bairro) para busca ativa afirmativa de jovens de 18–24 anos com auxílio-transporte.
 -->
 
 ---

@@ -10,7 +10,7 @@ Projeto de Engenharia e Análise de Dados sobre **Emprego e Renda na Cidade de S
 4. **O que afasta os jovens do emprego formal:** Salário de entrada, barreira de experiência/*skill-gap*, concentração em Serviços (76,4%) e desigualdade de base.
 5. **Explorador Dinâmico — 270 Perfis Reais (SineBahia & SIMM Salvador · 1.636 postos):** Filtrável por fonte, setor, escolaridade, experiência e busca livre, com alternância ao vivo entre **Tabela**, **Gráfico de Barras** e **Gráfico de Pizza (Donut)**.
 6. **E se NÃO remediarmos?** Projeção ilustrativa 2027–2030 e os 4 custos da inação (efeito cicatriz, bomba previdenciária, apagão em Serviços e fuga de talentos).
-7. **Arquitetura Lakehouse (Data Lake vs. Data Warehouse):** Consolidação de dados estruturados e não estruturados + Star Schema.
+7. **Plano de Remediação (3 Alavancas Preditivas):** Sazonalidade Verão/Carnaval (`Prophet`), *Skill-Gap* (`BERTimbau`) e busca ativa territorial (`LightGBM + SHAP`).
 8. **Protótipo Interativo:** Painel executivo SEMDEC/SIMM com filtro clicável por faixa etária.
 9. **Conformidade LGPD & Ética:** Matriz da Lei nº 13.709/2018 e contramedidas contra viés algorítmico, reidentificação e exclusão digital.
 10. **Encerramento:** Síntese executiva e fontes oficiais.
