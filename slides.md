@@ -230,7 +230,6 @@ Notas do apresentador (Slide 5):
 <div>
 <span class="ssa-pill ssa-pill-teal mb-1.5">Alavanca 1 · Sazonalidade</span>
 <h3>Antecipar Picos de Verão &amp; Carnaval</h3>
-<p class="mt-1.5"><strong>Modelo:</strong> <code>Prophet / SARIMAX</code> com calendário móvel do Carnaval, fluxo aéreo e séries CAGED de Serviços e Comércio.</p>
 <p class="mt-1.5"><strong>Remediação:</strong> abrir turmas rápidas do <em>Treinar para Empregar</em> <strong>60–90 dias antes</strong> da alta estação (hotelaria, gastronomia, eventos, vendas) para que o jovem chegue pronto à contratação.</p>
 </div>
 <div class="pt-2 mt-2 border-t border-slate-100 text-[0.7rem] font-semibold text-teal-800">Meta: converter vagas temporárias em retenção CLT</div>
@@ -240,7 +239,6 @@ Notas do apresentador (Slide 5):
 <div>
 <span class="ssa-pill ssa-pill-amber mb-1.5">Alavanca 2 · Skill-Gap NLP</span>
 <h3>Alinhar Cursos às Vagas Reais</h3>
-<p class="mt-1.5"><strong>Modelo:</strong> <code>BERTimbau + Embeddings</code> comparando textos de vagas abertas (SIMM/portais) com a escolaridade dos candidatos.</p>
 <p class="mt-1.5"><strong>Remediação:</strong> atualizar trimestralmente as trilhas <strong>SENAI/SENAC</strong> com microcredenciais digitais (Excel, atendimento digital, logística, NR) e programas de <strong>Jovem Aprendiz</strong> sem exigir CTPS prévia.</p>
 </div>
 <div class="pt-2 mt-2 border-t border-slate-100 text-[0.7rem] font-semibold text-amber-800">Meta: eliminar o descompasso Ensino Médio → Vaga</div>
@@ -250,7 +248,6 @@ Notas do apresentador (Slide 5):
 <div>
 <span class="ssa-pill ssa-pill-coral mb-1.5">Alavanca 3 · Busca Ativa</span>
 <h3>Priorizar Jovens 18–24 por Território</h3>
-<p class="mt-1.5"><strong>Modelo:</strong> <code>LightGBM + SHAP</code> estimando risco de informalidade e desocupação prolongada por <strong>Prefeitura-Bairro</strong>.</p>
 <p class="mt-1.5"><strong>Remediação:</strong> direcionar <strong>busca ativa afirmativa</strong> via CRAS/SIMM, auxílio-transporte e mentoria de primeiro emprego — <strong>jamais</strong> para barrar ou classificar negativamente candidatos.</p>
 </div>
 <div class="pt-2 mt-2 border-t border-slate-100 text-[0.7rem] font-semibold text-red-800">Meta: reduzir desocupação juvenil de 23,3% para &lt;15%</div>
